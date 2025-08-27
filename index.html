@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TechZone - Tienda de Tecnología Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --azul:#2563eb; }
+        body { font-family:'Poppins',sans-serif; scroll-behavior:smooth; }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7b1bebd3-2bb5-4a9f-8ca3-7072a0be7281.png') no-repeat center/cover;
+            height: 80vh;
+        }
+        .card-hover{transition:all .3s ease}
+        .card-hover:hover{transform:translateY(-8px); box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 10px 10px -5px rgba(0,0,0,.04)}
+        .product-card{transition:transform .25s ease, box-shadow .25s ease}
+        .product-card:hover{transform:scale(1.02)}
+        /* Animaciones suaves */
+        @keyframes pop { 0%{transform:scale(.9);opacity:.5} 100%{transform:scale(1);opacity:1} }
+        .animate-pop { animation: pop .25s ease }
+        @keyframes slideIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+        .slide-in { animation: slideIn .3s ease }
+        @keyframes cartPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+        .cart-pulse { animation: cartPulse .35s ease }
+        /* Oculta botón de login duplicado en móvil si se reubica */
+        .btn { transition: all .2s ease }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center gap-8">
+                    <span class="text-xl font-bold text-blue-600">TechZone</span>
+                    <div class="hidden md:flex md:space-x-8">
+                        <a href="#inicio" class="border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Inicio</a>
+                        <a href="#productos" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Productos</a>
+                        <a href="#mision" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Misión y Visión</a>
+                        <a href="#nosotros" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Conócenos</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- Botón Carrito -->
+                    <button id="cartBtn" class="relative bg-gray-100 hover:bg-gray-200 p-2 rounded-full btn" aria-label="Abrir carrito">
+                        🛒
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] leading-none rounded-full px-1.5 py-0.5">0</span>
+                    </button>
+                    <!-- Botón Login -->
+                    <button id="loginBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium btn">
+                        Iniciar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero flex items-center justify-center text-center text-white">
+        <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">La mejor tecnología a tu alcance</h1>
+            <p class="text-xl md:text-2xl mb-8">Descubre los últimos dispositivos Apple y Samsung al mejor precio</p>
+            <a href="#productos" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full text-lg inline-block btn">Ver productos</a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Explora nuestras categorías</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-500 sm:mt-4">Encuentra exactamente lo que necesitas</p>
+            </div>
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white mb-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b5d65194-7d88-42d9-b34a-cc0c89f02e05.png" alt="Logo Apple" class="h-8 w-8"/>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Apple</h3>
+                        <p class="mt-2 text-gray-500">iPhone, iPad, MacBook y más</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white mb-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b4bf0538-20e8-4cd7-a99d-5e737eb77990.png" alt="Logo Samsung" class="h-8 w-8"/>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Samsung</h3>
+                        <p class="mt-2 text-gray-500">Galaxy, Tablets y accesorios</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white mb-4">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Ofertas</h3>
+                        <p class="mt-2 text-gray-500">Descuentos especiales hoy</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white mb-4">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Accesorios</h3>
+                        <p class="mt-2 text-gray-500">Lo mejor para tu dispositivo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Nuestros productos destacados</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-500 sm:mt-4">Lo último en tecnología móvil</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Cada tarjeta incluye data-* para detalle -->
+                <!-- iPhone 13 Pro Max -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="iPhone 13 Pro Max"
+                     data-price="8199"
+                     data-desc="Potente chip A15 Bionic, pantalla Super Retina XDR de 6.7'' y cámaras Pro para fotos increíbles.">
+                    <div class="p-4">
+                        <img src="iphone13.jpg" alt="iPhone 13 Pro Max" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">iPhone 13 Pro Max</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q8,199</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung Galaxy S22 Ultra -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="Samsung Galaxy S22 Ultra"
+                     data-price="7199"
+                     data-desc="Pantalla Dynamic AMOLED 120Hz, S Pen integrado y cámaras de alto zoom.">
+                    <div class="p-4">
+                        <img src="s22.webp" alt="Samsung Galaxy S22 Ultra" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Samsung Galaxy S22 Ultra</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q7,199</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- iPad Pro 12.9 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name='iPad Pro 12.9"'
+                     data-price="6099"
+                     data-desc="Pantalla Liquid Retina XDR, potencia para crear, estudiar y trabajar en grande.">
+                    <div class="p-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cae32aff-f2b9-4c94-8fea-f98112d8215d.png" alt='iPad Pro 12.9"' class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">iPad Pro 12.9"</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q6,099</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galaxy Watch 4 Classic -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="Galaxy Watch 4 Classic"
+                     data-price="3900"
+                     data-desc="Seguimiento de salud, diseño clásico y compatibilidad con apps de Google.">
+                    <div class="p-4">
+                        <img src="wach.jpeg" alt="Galaxy Watch 4 Classic" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Galaxy Watch 4 Classic</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q3,900</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AirPods Max -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="AirPods Max"
+                     data-price="5549"
+                     data-desc="Cancelación activa de ruido y sonido inmersivo con diseño premium.">
+                    <div class="p-4">
+                        <img src="AirPods Max.webp" alt="AirPods Max" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">AirPods Max</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q5,549</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apple Watch Series 10 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="Apple Watch Series 10"
+                     data-price="4949"
+                     data-desc="Monitor de salud avanzado, pantalla brillante y gran autonomía.">
+                    <div class="p-4">
+                        <img src="Applewhac10.webp" alt="Apple Watch Series 10" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Apple Wach Series 10</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q4,949</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- iPhone 16 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="iPhone 16"
+                     data-price="8000"
+                     data-desc="Rendimiento de última generación y cámaras mejoradas en un diseño icónico.">
+                    <div class="p-4">
+                        <img src="iPhone16.webp" alt="iPhone 16" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Iphone 16</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q8,000</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galaxy S25 Ultra 512GB -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="Galaxy S25 Ultra 5G 512GB"
+                     data-price="9000"
+                     data-desc="Rendimiento extremo, fotografía de nivel profesional y gran almacenamiento.">
+                    <div class="p-4">
+                        <img src="Galaxy S25 Ultra 5G 512GB.png" alt="Galaxy S25 Ultra 5G 512GB" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Galaxy S25 Ultra 5G 512GB</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q9,000</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Funda MagSafe iPhone 15 Pro Max -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="Funda silicón MagSafe iPhone 15 Pro Max"
+                     data-price="449"
+                     data-desc="Protección suave con agarre y compatible con carga MagSafe.">
+                    <div class="p-4">
+                        <img src="Funda de silicón con MagSafe para el iPhone 15 Pro Max.webp" alt="Funda MagSafe iPhone 15 Pro Max" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Funda de silicón con MagSafe para el iPhone 15 Pro Max</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q449</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AirPods Pro -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="AirPods Pro"
+                     data-price="3349"
+                     data-desc="Audio espacial, cancelación de ruido y ajuste cómodo para uso diario.">
+                    <div class="p-4">
+                        <img src="Airpods.jpg" alt="AirPods Pro" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">AirPods Pro</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">$3,349</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- iPad Pro 13 M4 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="iPad Pro 13 M4"
+                     data-price="7649"
+                     data-desc="Chip M4 para tareas pesadas, pantalla vibrante y diseño ultra delgado.">
+                    <div class="p-4">
+                        <img src="iPad Pro de 13 pulgadas M4.webp" alt="iPad Pro 13 M4" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">iPad Pro de 13 pulgadas M4</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q7,649</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MacBook Air 15 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="MacBook Air 15"
+                     data-price="10000"
+                     data-desc="Ligera, silenciosa y potente para estudio o trabajo donde sea.">
+                    <div class="p-4">
+                        <img src="MacBook Air de 15 pulgadas.webp" alt="MacBook Air 15" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">MacBook Air de 15 pulgadas</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q10,000</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galaxy Z Fold7 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="Galaxy Z Fold7 5G 512GB"
+                     data-price="12000"
+                     data-desc="Pantalla plegable amplia, multitarea real y cámaras versátiles.">
+                    <div class="p-4">
+                        <img src="Galaxy Z Fold7 5G 512GB.png" alt="Galaxy Z Fold7" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Galaxy Z Fold7 5G 512GB</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q12,000</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galaxy Buds Pro -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden product-card"
+                     data-name="Galaxy Buds Pro"
+                     data-price="2050"
+                     data-desc="Sonido nítido, cancelación de ruido y resistencia al agua.">
+                    <div class="p-4">
+                        <img src="buds.jpg" alt="Galaxy Buds Pro" class="w-full h-64 object-contain"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Galaxy Buds Pro</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-gray-900 font-bold text-lg">Q2,050</span>
+                            <button class="add-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section id="mision" class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Misión y Visión</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-500 sm:mt-4">Lo que nos define como empresa</p>
+            </div>
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div class="bg-blue-50 rounded-xl p-8 shadow-sm">
+                    <div class="flex items-center mb-6">
+                        <div class="flex-shrink-0 bg-blue-100 p-3 rounded-full">
+                            <svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3 class="ml-4 text-2xl font-bold text-gray-900">Nuestra Misión</h3>
+                    </div>
+                    <p class="text-gray-600">Brindar a nuestros clientes acceso a la última tecnología de Apple y Samsung con precios competitivos, asesoramiento experto y un servicio postventa excepcional.</p>
+                </div>
+
+                <div class="bg-blue-50 rounded-xl p-8 shadow-sm">
+                    <div class="flex items-center mb-6">
+                        <div class="flex-shrink-0 bg-blue-100 p-3 rounded-full">
+                            <svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="ml-4 text-2xl font-bold text-gray-900">Nuestra Visión</h3>
+                    </div>
+                    <p class="text-gray-600">Ser reconocidos como el principal proveedor de tecnología móvil en la región, destacando por innovación y excelencia en servicio al cliente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+                <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        <span class="block">Conoce más sobre</span>
+                        <span class="block text-blue-600">TechZone</span>
+                    </h2>
+                    <p class="mt-3 text-xl text-gray-500 sm:mt-4">Más que una tienda, somos apasionados por la tecnología y su potencial para transformar vidas.</p>
+
+                    <div class="mt-12 space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-500 rounded-md p-2">
+                                <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-lg font-medium text-gray-900">Experiencia garantizada</h4>
+                                <p class="mt-1 text-gray-500">Más de 10 años en el mercado nos avalan como expertos en tecnología móvil.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-500 rounded-md p-2">
+                                <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-lg font-medium text-gray-900">Soporte personalizado</h4>
+                                <p class="mt-1 text-gray-500">Cada cliente recibe atención personalizada según sus necesidades.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-blue-500 rounded-md p-2">
+                                <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-lg font-medium text-gray-900">Garantías extendidas</h4>
+                                <p class="mt-1 text-gray-500">Ofrecemos garantías extendidas y servicio técnico especializado.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6">
+                    <div class="relative mx-auto w-full rounded-lg shadow-lg">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f604e4ec-cdc8-4b54-a4c9-5797df3ad105.png" alt="Equipo TechZone" class="w-full rounded-lg"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+                <div>
+                    <h3 class="text-white text-lg font-semibold mb-4">TechZone</h3>
+                    <p class="text-gray-400">Tu destino para la mejor tecnología de Apple y Samsung con servicio excepcional y precios competitivos.</p>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-semibold mb-4">Enlaces rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#productos" class="text-gray-400 hover:text-white transition-colors">Productos</a></li>
+                        <li><a href="#mision" class="text-gray-400 hover:text-white transition-colors">Misión y Visión</a></li>
+                        <li><a href="#nosotros" class="text-gray-400 hover:text-white transition-colors">Conócenos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-semibold mb-4">Contacto</h3>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">Centro Comercial Miraflores</li>
+                        <li class="text-gray-400">Planta 3</li>
+                        <li class="text-gray-400">Tel: +502 39873291</li>
+                        <li class="text-gray-400">Email: techzone@gmail.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-semibold mb-4">Redes sociales</h3>
+                    <div class="flex space-x-4 text-gray-400">
+                        <a href="#" class="hover:text-white transition-colors" aria-label="Facebook">✦</a>
+                        <a href="#" class="hover:text-white transition-colors" aria-label="Instagram">◉</a>
+                        <a href="#" class="hover:text-white transition-colors" aria-label="Twitter/X">✕</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 flex justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2025 TechZone. Todos los derechos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Política de privacidad</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Términos de servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div id="loginModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[60]">
+        <div class="bg-white rounded-lg p-6 w-80 shadow-xl animate-pop">
+            <h2 class="text-xl font-bold mb-4">Iniciar Sesión</h2>
+            <input type="text" id="username" placeholder="Usuario" class="w-full p-2 border rounded mb-3">
+            <input type="password" id="password" placeholder="Contraseña" class="w-full p-2 border rounded mb-3">
+            <button id="doLogin" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded btn">Entrar</button>
+            <button id="closeLogin" class="w-full mt-2 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded btn">Cancelar</button>
+            <p class="text-xs text-gray-500 mt-3">Usuario: <b>admin</b> · Contraseña: <b>1234</b></p>
+        </div>
+    </div>
+
+    <!-- Sidebar Carrito -->
+    <aside id="cartSidebar" class="fixed top-0 right-0 w-80 max-w-[90vw] h-full bg-white shadow-2xl translate-x-full transition-transform duration-300 z-[55]">
+        <div class="p-4 flex justify-between items-center border-b">
+            <h2 class="text-lg font-bold">Carrito</h2>
+            <button id="closeCart" class="text-gray-500 hover:text-black btn" aria-label="Cerrar carrito">✖</button>
+        </div>
+        <div id="cartItems" class="p-4 space-y-4 overflow-y-auto h-[70%]"></div>
+        <div class="p-4 border-t">
+            <p class="font-bold">Total: <span id="cartTotal">Q0</span></p>
+            <button id="clearCart" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded mt-2 btn">Vaciar carrito</button>
+            <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded mt-2 btn">Finalizar compra</button>
+        </div>
+    </aside>
+
+    <!-- Modal Detalle Producto -->
+    <div id="detailModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[58]">
+        <div class="bg-white rounded-xl shadow-xl max-w-lg w-[92vw] p-4 md:p-6 animate-pop">
+            <div class="flex flex-col md:flex-row gap-4">
+                <img id="detailImg" src="" alt="" class="w-full md:w-1/2 h-52 object-contain rounded"/>
+                <div class="flex-1">
+                    <h3 id="detailName" class="text-2xl font-bold text-gray-900"></h3>
+                    <p id="detailDesc" class="text-gray-600 mt-2"></p>
+                    <p class="mt-3 text-lg font-semibold">Precio: <span id="detailPrice" class="text-blue-600"></span></p>
+                    <button id="detailAdd" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded btn">Agregar al carrito</button>
+                </div>
+            </div>
+            <div class="mt-4 text-right">
+                <button id="detailClose" class="text-gray-600 hover:text-black btn">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Elementos UI
+        const loginBtn = document.getElementById("loginBtn");
+        const loginModal = document.getElementById("loginModal");
+        const closeLogin = document.getElementById("closeLogin");
+        const doLogin = document.getElementById("doLogin");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+
+        const cartBtn = document.getElementById("cartBtn");
+        const cartSidebar = document.getElementById("cartSidebar");
+        const closeCart = document.getElementById("closeCart");
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+        const cartCount = document.getElementById("cartCount");
+        const clearCart = document.getElementById("clearCart");
+
+        const productCards = document.querySelectorAll(".product-card");
+        const addButtons = document.querySelectorAll(".add-btn");
+
+        // Modal detalle
+        const detailModal = document.getElementById("detailModal");
+        const detailImg = document.getElementById("detailImg");
+        const detailName = document.getElementById("detailName");
+        const detailDesc = document.getElementById("detailDesc");
+        const detailPrice = document.getElementById("detailPrice");
+        const detailAdd = document.getElementById("detailAdd");
+        const detailClose = document.getElementById("detailClose");
+
+        // Estado
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let user = localStorage.getItem("user") || null;
+        let currentDetail = null;
+
+        // Utils
+        const Q = n => "Q" + n.toLocaleString("es-GT");
+
+        function saveCart() { localStorage.setItem("cart", JSON.stringify(cart)); }
+        function renderCart() {
+            cartItems.innerHTML = "";
+            let total = 0;
+            cart.forEach((item, idx) => {
+                total += item.price;
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between gap-2";
+                row.innerHTML = `
+                    <img src="${item.img}" class="w-12 h-12 object-contain rounded"/>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">${item.name}</p>
+                        <p class="text-xs text-gray-500">${item.desc || ""}</p>
+                    </div>
+                    <span class="text-sm font-semibold">${Q(item.price)}</span>
+                    <button class="text-red-500 hover:text-red-700 btn" aria-label="Eliminar">✖</button>
+                `;
+                row.querySelector("button").addEventListener("click", () => { cart.splice(idx,1); renderCart(); });
+                cartItems.appendChild(row);
+            });
+            cartTotal.textContent = Q(total);
+            cartCount.textContent = cart.length;
+            saveCart();
+        }
+
+        function popCartIcon() {
+            cartBtn.classList.add("cart-pulse");
+            setTimeout(() => cartBtn.classList.remove("cart-pulse"), 350);
+        }
+
+        function updateLoginUI() {
+            if (user) {
+                loginBtn.textContent = `Cerrar sesión (${user})`;
+                loginBtn.classList.remove("bg-blue-600");
+                loginBtn.classList.add("bg-green-600","text-white");
+            } else {
+                loginBtn.textContent = "Iniciar Sesión";
+                loginBtn.classList.remove("bg-green-600");
+                loginBtn.classList.add("bg-blue-600","text-white");
+            }
+        }
+
+        // ---- Login simulado ----
+        loginBtn.addEventListener("click", () => {
+            if (user) {
+                // Cerrar sesión
+                localStorage.removeItem("user");
+                user = null;
+                updateLoginUI();
+            } else {
+                loginModal.classList.remove("hidden");
+            }
+        });
+        closeLogin.addEventListener("click", () => loginModal.classList.add("hidden"));
+        doLogin.addEventListener("click", () => {
+            const u = usernameInput.value.trim();
+            const p = passwordInput.value.trim();
+            if (u === "admin" && p === "1234") {
+                user = u;
+                localStorage.setItem("user", u);
+                updateLoginUI();
+                loginModal.classList.add("hidden");
+            } else {
+                alert("Credenciales incorrectas");
+            }
+        });
+
+        // ---- Carrito ----
+        cartBtn.addEventListener("click", () => {
+            // abrir/cerrar
+            const closed = cartSidebar.classList.contains("translate-x-full");
+            if (closed) {
+                cartSidebar.classList.remove("translate-x-full");
+                cartSidebar.classList.add("slide-in");
+                setTimeout(() => cartSidebar.classList.remove("slide-in"), 300);
+            } else {
+                cartSidebar.classList.add("translate-x-full");
+            }
+        });
+        closeCart.addEventListener("click", () => cartSidebar.classList.add("translate-x-full"));
+        clearCart.addEventListener("click", () => { cart = []; renderCart(); });
+
+        // Agregar desde botón
+        addButtons.forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation(); // no abrir detalle
+                const card = e.currentTarget.closest(".product-card");
+                const name = card.dataset.name || card.querySelector("h3")?.textContent?.trim() || "Producto";
+                const img = card.querySelector("img")?.src || "";
+                const price = parseInt(card.dataset.price || card.querySelector("span")?.textContent?.replace(/[^0-9]/g,"") || "0", 10);
+                const desc = card.dataset.desc || "";
+                cart.push({ name, price, img, desc });
+                renderCart();
+                popCartIcon();
+                // mini feedback
+                const fly = document.createElement("div");
+                fly.textContent = "✓ Agregado";
+                fly.className = "fixed bottom-5 right-5 bg-green-600 text-white text-sm px-3 py-2 rounded shadow-lg animate-pop";
+                document.body.appendChild(fly);
+                setTimeout(()=>fly.remove(), 900);
+            });
+        });
+
+        // Seleccionar producto = abrir modal detalle (click en tarjeta)
+        productCards.forEach(card => {
+            card.addEventListener("click", (e) => {
+                if (e.target.closest(".add-btn")) return; // ya manejado
+                const name = card.dataset.name || card.querySelector("h3")?.textContent?.trim() || "";
+                const img = card.querySelector("img")?.src || "";
+                const price = parseInt(card.dataset.price || card.querySelector("span")?.textContent?.replace(/[^0-9]/g,"") || "0", 10);
+                const desc = card.dataset.desc || "Producto seleccionado.";
+                currentDetail = { name, img, price, desc };
+                detailImg.src = img;
+                detailName.textContent = name;
+                detailDesc.textContent = desc;
+                detailPrice.textContent = Q(price);
+                detailModal.classList.remove("hidden");
+            });
+        });
+
+        detailAdd.addEventListener("click", () => {
+            if (!currentDetail) return;
+            cart.push({ ...currentDetail });
+            renderCart();
+            popCartIcon();
+            detailModal.classList.add("hidden");
+        });
+        detailClose.addEventListener("click", () => detailModal.classList.add("hidden"));
+        detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.add("hidden"); });
+
+        // Inicializar
+        updateLoginUI();
+        renderCart();
+
+        // Smooth scroll para enlaces ancla
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+            a.addEventListener('click', (e)=>{
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+            });
+        });
+    });
+    </script>
+</body>
+</html>
